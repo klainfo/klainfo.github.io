@@ -1,0 +1,19 @@
+<div class="home-split home-recognition">
+<div>
+<h3>Awards and recognition</h3>
+<div class="home-timeline">
+{%- for a in h.impact.awards %}
+<div class="tl-item"><span class="tl-dot">{% include home-icon.html name="trophy" %}</span><div><div class="tl-year">{{ a.year }}</div><div class="tl-text">{{ a.text }}</div></div></div>
+{%- endfor %}
+</div>
+</div>
+<div>
+<h3>Funded by government and industry</h3>
+<p class="home-muted" style="margin-top: 8px">$3M in research funding secured.</p>
+<div class="home-funders">
+{%- for f in h.impact.funders %}
+<div class="home-card home-funder"><span class="home-mono">{{ f.abbr }}</span><div class="home-card-tag is-muted">{{ f.tag }}</div><h3>{{ f.name }}</h3><p class="home-card-text">{{ f.text }}</p></div>
+{%- endfor %}
+</div>
+</div>
+</div>

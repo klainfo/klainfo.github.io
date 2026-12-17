@@ -8,7 +8,7 @@
       <a href="{{ '/publications/' | relative_url }}">Publications</a>
       <a href="{% if hm %}#book{% else %}{{ '/#book' | relative_url }}{% endif %}">Book</a>
       <a href="{% if hm %}#team{% else %}{{ '/team/' | relative_url }}{% endif %}">Team</a>
-      <a href="{% if hm %}#news{% else %}{{ '/news/' | relative_url }}{% endif %}">Talks &amp; Media</a>
+      <a href="{{ '/news/' | relative_url }}">Talks &amp; Media</a>
       <a href="{{ '/cv/' | relative_url }}">CV</a>
       <a class="home-nav-cta" href="{% if hm %}#engage{% else %}{{ '/#engage' | relative_url }}{% endif %}">Work with us →</a>
     </div>

@@ -1,0 +1,24 @@
+<article class="home-flagship">
+<div class="home-flagship-text">
+<div class="home-chips"><span class="home-chip home-chip-accent">In production</span><span class="home-chip">with Atlassian</span></div>
+<h3>{{ h.impact.flagship.title }}</h3>
+<p>{{ h.impact.flagship.text }}</p>
+<div class="home-small">{{ h.impact.flagship.venues }}{% if h.impact.flagship.blog_url != "" %} · <a href="{{ h.impact.flagship.blog_url }}">Atlassian Engineering blog →</a>{% endif %}</div>
+</div>
+<div class="home-journey" style="--p: 1">
+{%- for j in h.impact.journey %}
+<div class="j-step is-on">
+<span class="j-node">{% include home-icon.html name=j.icon %}</span>
+<div class="j-label">{{ j.label }}</div>
+<p class="j-text">{{ j.text }}</p>
+{%- if forloop.last %}
+<div class="j-metrics">
+{%- for m in h.impact.flagship.metrics %}
+<div class="j-metric"><div class="home-ring" style="--pct: {{ m.pct }}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="42"/><circle class="ring-fill" cx="50" cy="50" r="42" pathLength="100"/></svg><div class="home-metric-value">{{ m.value }}</div></div><div class="j-mlabel">{{ m.label }}</div></div>
+{%- endfor %}
+</div>
+{%- endif %}
+</div>
+{%- endfor %}
+</div>
+</article>

@@ -1,0 +1,5 @@
+<div class="home-grid-4 home-leadership">
+{%- for l in h.impact.leadership %}
+<div class="home-card home-lead-card"><span class="home-pillar-icon">{% include home-icon.html name=l.icon %}</span><h3>{{ l.title }}</h3><p class="home-card-text">{{ l.text }}</p></div>
+{%- endfor %}
+</div>

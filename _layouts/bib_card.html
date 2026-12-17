@@ -15,7 +15,7 @@
 {%- if entry.doi -%}{%- assign link = entry.doi | prepend: 'https://doi.org/' -%}{%- elsif entry.url -%}{%- assign link = entry.url -%}{%- endif -%}
 {%- assign vgroup = abbr | default: venue_name -%}
 {%- if vgroup == 'ICSE-SEIP' -%}{%- assign vgroup = 'ICSE' -%}{%- elsif vgroup == 'ESEC/FSE' -%}{%- assign vgroup = 'FSE' -%}{%- endif -%}
-<div class="pub" id="{{ entry.key | replace: ':', '-' | replace: '/', '-' }}" data-year="{{ entry.year }}" data-kind="{{ kind }}" data-themes="{{ themes_attr }}" data-award="{{ entry.award | escape }}" data-cites="{{ entry.citations | default: 0 }}" data-venue="{{ vgroup | escape }}">
+<div class="pub" id="{{ entry.key | replace: ':', '-' | replace: '/', '-' }}" data-year="{{ entry.year }}" data-kind="{{ kind }}" data-themes="{{ themes_attr }}" data-agenda="{{ entry.agenda }}" data-award="{{ entry.award | escape }}" data-cites="{{ entry.citations | default: 0 }}" data-venue="{{ vgroup | escape }}">
   <div class="pub-badge-col">
     {%- if abbr != '' -%}{%- assign badge = abbr -%}{%- else -%}{%- assign badge = venue_name -%}{%- endif -%}
     <span class="pub-badge pub-badge-{{ kind }}" title="{{ venue_name | escape }}">{{ badge }}</span>

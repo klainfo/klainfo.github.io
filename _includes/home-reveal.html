@@ -1,0 +1,61 @@
+    <script>
+    (function () {
+      var root = document.documentElement;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) return;
+      root.classList.add('home-js');
+      var SEL = '.home-pillar, .home-loopback, .home-card, .home-flagship, .home-metric, .home-panel, .home-timeline .tl-item, .home-split > div, .home-narrow, .home-book, .home-paper, .home-heading-row, .home-stat-block';
+      var els = Array.prototype.slice.call(document.querySelectorAll('.home ' + SEL));
+      function countUp(el) {
+        var m = /^(\D*)([\d,]*\.?\d+)(.*)$/.exec(el.textContent.trim());
+        if (!m || el.dataset.counted) return;
+        el.dataset.counted = '1';
+        var target = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, t0 = null, dur = 1400;
+        function fmt(v) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'); }
+        function step(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = m[1] + fmt(target * e) + m[3];
+          if (p < 1) requestAnimationFrame(step); else el.textContent = m[1] + fmt(target) + m[3];
+        }
+        requestAnimationFrame(step);
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var el = en.target;
+          el.classList.add('is-in');
+          el.querySelectorAll('.home-stat-value, .home-metric-value').forEach(countUp);
+          io.unobserve(el);
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (el) {
+        var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+        el.style.transitionDelay = Math.min(sibs, 6) * 70 + 'ms';
+        el.classList.add('home-reveal');
+        io.observe(el);
+      });
+      var journey = document.querySelector('.home-journey');
+      if (journey) {
+        var steps = Array.prototype.slice.call(journey.querySelectorAll('.j-step'));
+        var ticking = false;
+        var update = function () {
+          ticking = false;
+          var r = journey.getBoundingClientRect(), vh = window.innerHeight || 800;
+          var p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.5)));
+          steps.forEach(function (s, i) {
+            var f = Math.max(0, Math.min(1, p * (steps.length - 1) - i));
+            s.style.setProperty('--f', f);
+            var on = i === 0 ? p > 0.02 : p * (steps.length - 1) >= i - 0.02;
+            if (on && !s.classList.contains('is-on')) { s.classList.add('is-on'); s.querySelectorAll('.home-metric-value').forEach(countUp); }
+            else if (!on) s.classList.remove('is-on');
+          });
+        };
+        var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+      }
+      document.querySelectorAll('.home-stats-grid > div').forEach(function (el) { el.classList.add('home-reveal'); io.observe(el); });
+    })();
+    </script>

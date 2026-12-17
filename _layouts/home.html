@@ -23,7 +23,18 @@
             </div>
             <div class="home-credentials">{{ h.hero.credentials }}</div>
           </div>
-          <img class="home-portrait" src="{{ h.hero.portrait | prepend: '/assets/img/' | relative_url }}" alt="Portrait of {{ site.first_name }} {{ site.last_name }}">
+          <div class="home-hero-visual">
+            <svg class="home-orbit" viewBox="-50 -10 540 460" role="group" aria-label="The research loop: specify, generate, verify, govern">
+              <circle class="orbit-ring" cx="220" cy="220" r="200"/>
+              <circle class="orbit-ring orbit-ring-inner" cx="220" cy="220" r="172"/>
+              <circle class="orbit-dot" r="7" cx="0" cy="0"/>
+              <a class="orbit-node" href="#stage-panel" data-stage="specify" aria-label="Specify: explore this stage" style="animation-delay: 0s"><rect x="172" y="4" width="96" height="32" rx="16"/><text x="220" y="25" text-anchor="middle">Specify</text></a>
+              <a class="orbit-node" href="#stage-panel" data-stage="generate" aria-label="Generate: explore this stage" style="animation-delay: 3s"><rect x="372" y="204" width="96" height="32" rx="16"/><text x="420" y="225" text-anchor="middle">Generate</text></a>
+              <a class="orbit-node" href="#stage-panel" data-stage="verify" aria-label="Verify: explore this stage" style="animation-delay: 6s"><rect x="172" y="404" width="96" height="32" rx="16"/><text x="220" y="425" text-anchor="middle">Verify</text></a>
+              <a class="orbit-node" href="#stage-panel" data-stage="govern" aria-label="Govern: explore this stage" style="animation-delay: 9s"><rect x="-28" y="204" width="96" height="32" rx="16"/><text x="20" y="225" text-anchor="middle">Govern</text></a>
+            </svg>
+            <img class="home-portrait" src="{{ h.hero.portrait | prepend: '/assets/img/' | relative_url }}" alt="Portrait of {{ site.first_name }} {{ site.last_name }}">
+          </div>
         </div>
       </section>
 
@@ -32,6 +43,12 @@
           {%- for s in h.stats %}
           <div><div class="home-stat-value">{{ s.value }}</div><div class="home-stat-label">{{ s.label }}</div></div>
           {%- endfor %}
+        </div>
+      </section>
+
+      <section class="home-logos-section">
+        <div class="home-wrap">
+          {%- include logo-strip.html %}
         </div>
       </section>
 
@@ -45,24 +62,25 @@
           </div>
           <div class="home-pillars">
             {%- for p in h.research.pillars %}
-            <div class="home-pillar"><div class="home-pillar-stage">{{ p.stage }}</div><h3>{{ p.question }}</h3><p>{{ p.summary }}</p></div>
+            <div class="home-pillar{% if forloop.first %} is-active{% endif %}" data-stage="{{ p.id }}" role="button" tabindex="0" aria-controls="stage-panel"><span class="home-pillar-icon">{% include home-icon.html name=p.icon %}</span><div class="home-pillar-stage">{{ p.stage }}</div><h3>{{ p.question }}</h3><p>{{ p.summary }}</p></div>
             {%- endfor %}
           </div>
-          <div class="home-foundations">
-            <div class="home-foundations-text"><h3>Foundations</h3><p>{{ h.research.foundations }}</p></div>
-            <div class="home-path">
-              {%- for step in h.research.path %}
-              <div class="home-path-step{% if step.current %} is-current{% endif %}"><div class="home-path-label">{{ step.label }}</div><div class="home-path-title">{{ step.title }}</div></div>
-              {%- endfor %}
+          <div class="home-loopback" aria-hidden="true"><span>Every cycle makes the next one faster and safer</span></div>
+          <div class="home-stagepanels" id="stage-panel" aria-live="polite">
+            {%- for p in h.research.pillars %}
+            {%- capture cnt %}{% bibliography_count -f papers -q @*[agenda={{ p.id }}]* %}{% endcapture %}
+            <div class="home-stagepanel" data-stage="{{ p.id }}"{% unless forloop.first %} hidden{% endunless %}>
+              <div class="sp-head"><span class="home-pillar-icon">{% include home-icon.html name=p.icon %}</span><div><div class="home-pillar-stage">{{ p.stage }}</div><h3>{{ p.lead }}</h3></div></div>
+              <div class="sp-body">
+                <div class="sp-items">
+                  {%- for it in p.items %}
+                  <div class="sp-item"><div class="sp-tag">{{ it.tag }}</div><div class="sp-name">{{ it.name }}</div><p>{{ it.text }}</p></div>
+                  {%- endfor %}
+                </div>
+                <div class="sp-side"><div class="sp-count">{{ cnt | strip }}</div><div class="sp-count-label">key papers</div><a class="home-btn home-btn-light" href="{{ '/publications/' | relative_url }}?agenda={{ p.id }}">See the papers →</a></div>
+              </div>
             </div>
-          </div>
-          <div class="home-panel">
-            <div><h3>Beyond software</h3><p class="home-muted">The same methods make agents safe wherever they are deployed.</p></div>
-            <div class="home-grid-4">
-              {%- for b in h.research.beyond %}
-              <div class="home-card"><div class="home-card-title">{{ b.title }}</div><div class="home-card-text">{{ b.text }}</div></div>
-              {%- endfor %}
-            </div>
+            {%- endfor %}
           </div>
           <a class="home-link" href="{{ h.research.agenda_url | relative_url }}">Read the full research agenda →</a>
         </div>
@@ -70,52 +88,21 @@
 
       <section id="impact" class="home-alt">
         <div class="home-wrap home-stack">
-          <div class="home-split">
-            <div>
-              <div class="home-eyebrow">From research to enterprise practice</div>
-              <h2>Monash 70th Anniversary Fellow (Commercialisation &amp; Enterprise)</h2>
-            </div>
-            <p class="home-body">In 2026, Monash University appointed me a <a href="{{ h.impact.fellowship_url }}">70th Anniversary Fellow</a> in Commercialisation &amp; Enterprise. The University makes this appointment to recognise and promote research impact and translation: turning research into practice that industry and society use. My group has a ten-year record of doing this.</p>
+          <div class="home-narrow">
+            <div class="home-eyebrow">Research Impact Champion</div>
+            <h2>Translating research into products people use.</h2>
+            <p class="home-body" style="margin-top: 16px">{{ h.impact.meaning }}</p>
           </div>
-          <article class="home-flagship">
-            <div class="home-flagship-text">
-              <div class="home-chips"><span class="home-chip home-chip-accent">In production</span><span class="home-chip">with Atlassian</span></div>
-              <h3>{{ h.impact.flagship.title }}</h3>
-              <p>{{ h.impact.flagship.text }}</p>
-              <div class="home-small">{{ h.impact.flagship.venues }}{% if h.impact.flagship.blog_url != "" %} · <a href="{{ h.impact.flagship.blog_url }}">Atlassian Engineering blog →</a>{% endif %}</div>
-            </div>
-            <div class="home-metrics">
-              {%- for m in h.impact.flagship.metrics %}
-              <div class="home-metric"><div class="home-metric-value">{{ m.value }}</div><div class="home-metric-label">{{ m.label }}</div></div>
-              {%- endfor %}
-            </div>
-          </article>
-          <div class="home-grid-5">
-            {%- for t in h.impact.tools %}
-            <div class="home-card"><div class="home-card-tag{% if t.muted %} is-muted{% endif %}">{{ t.tag }}</div><h3>{{ t.name }}</h3><p class="home-card-text">{{ t.text }}</p></div>
-            {%- endfor %}
-          </div>
-        </div>
-      </section>
-
-      <section id="news">
-        <div class="home-wrap home-stack-sm">
-          <div class="home-heading-row"><h2>Latest</h2><a class="home-link" href="{{ '/news/' | relative_url }}">All news →</a></div>
-          <div class="home-grid-4">
-            {%- for n in h.latest %}
-            <div class="home-card"><div class="home-card-tag is-muted">{{ n.date }}</div><p class="home-news-text">{{ n.text }}</p></div>
-            {%- endfor %}
-          </div>
+{%- include fellow-card.html %}
+          {%- include impact-leadership.html %}
+          <a class="home-link" href="{{ '/impact/' | relative_url }}">Read about our research impact →</a>
         </div>
       </section>
 
       <section id="book" class="home-alt">
         <div class="home-wrap home-book">
-          <div class="home-book-cover">
-            <div class="home-eyebrow home-eyebrow-dark">Open book</div>
-            <div class="home-book-title">{{ h.book.title }}</div>
-            <div class="home-book-sub">{{ h.book.subtitle }}</div>
-          </div>
+          {%- capture cover_img -%}<img class="home-book-cover" src="{{ '/assets/img/book-cover.svg' | relative_url }}" alt="Cover of {{ h.book.title }}: {{ h.book.subtitle }}" width="600" height="900" loading="lazy">{%- endcapture -%}
+          {%- if h.book.url != "" -%}<a class="home-book-link" href="{{ h.book.url }}" aria-label="Read {{ h.book.title }}">{{ cover_img }}</a>{%- else -%}{{ cover_img }}{%- endif %}
           <div class="home-book-text">
             <div class="home-eyebrow">Free online book</div>
             <h2>{{ h.book.heading }}</h2>
@@ -124,17 +111,6 @@
               {%- if h.book.url != "" %}<a class="home-btn home-btn-accent" href="{{ h.book.url }}">Read the book</a>{% endif %}
               {%- if h.book.subscribe_url != "" %}<a class="home-btn home-btn-ghost" href="{{ h.book.subscribe_url }}">Get new chapters by email</a>{% endif %}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="papers">
-        <div class="home-wrap home-stack-sm">
-          <div class="home-heading-row"><h2>Selected papers</h2><a class="home-link" href="{{ '/publications/' | relative_url }}">All publications →</a></div>
-          <div>
-            {%- for p in h.papers %}
-            <div class="home-paper"><span class="home-paper-venue">{{ p.venue }}</span><span class="home-paper-title">{{ p.title }}</span></div>
-            {%- endfor %}
           </div>
         </div>
       </section>
@@ -176,5 +152,30 @@
     {% include scripts/mathjax.html %}
     {% include scripts/analytics.html %}
     {% include scripts/progressBar.html %}
+    <script>
+    (function () {
+      var pillars = Array.prototype.slice.call(document.querySelectorAll('.home-pillar[data-stage]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.home-stagepanel'));
+      var nodes = Array.prototype.slice.call(document.querySelectorAll('.orbit-node[data-stage]'));
+      function select(id) {
+        pillars.forEach(function (p) { p.classList.toggle('is-active', p.dataset.stage === id); p.setAttribute('aria-pressed', p.dataset.stage === id ? 'true' : 'false'); });
+        panels.forEach(function (p) { p.hidden = p.dataset.stage !== id; });
+        nodes.forEach(function (n) { n.classList.toggle('is-selected', n.dataset.stage === id); });
+      }
+      pillars.forEach(function (p) {
+        p.addEventListener('click', function () { select(p.dataset.stage); });
+        p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.dataset.stage); } });
+      });
+      nodes.forEach(function (n) {
+        n.addEventListener('click', function (e) {
+          e.preventDefault();
+          select(n.dataset.stage);
+          var target = document.getElementById('stage-panel');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+    })();
+    </script>
+    {%- include home-reveal.html %}
   </body>
 </html>

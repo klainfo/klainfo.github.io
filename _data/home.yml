@@ -22,18 +22,76 @@ research:
   definition: "The discipline of developing, verifying, deploying and governing software in which AI agents act autonomously, covering both agents that build software and software built around agents."
   intro: "When AI agents act beyond their intended boundaries, whether in a codebase, a customer conversation or a clinical workflow, a routine task can become a crisis. By <b>safe</b>, we mean agents that stay within their boundaries, produce verifiable work, resist attack, and remain under human oversight."
   pillars:
-    - stage: "01 · Develop"
-      question: "Is it built right?"
-      summary: "Requirements, testing and engineering methods for software that contains AI agents."
-    - stage: "02 · Verify"
+    - id: specify
+      stage: "01 · Specify"
+      icon: spec
+      question: "Does the agent know what we want?"
+      summary: "Turning requirements into precise specifications and acceptance tests that agents can act on."
+      lead: "Agents are only as good as the intent we give them."
+      items:
+        - name: "Requirements as Oracle"
+          tag: "SANER 2027"
+          text: "Agents explore simulated software to generate acceptance tests straight from requirements."
+        - name: "Requirements-Augmented Generation"
+          tag: "ASE 2026"
+          text: "Trustworthy acceptance testing for LLM-based software."
+        - name: "Multi-modal acceptance criteria"
+          tag: "ASE 2025"
+          text: "Acceptance criteria generated from multi-modal requirements data."
+    - id: generate
+      stage: "02 · Generate"
+      icon: generate
+      question: "Can agents build what we asked for?"
+      summary: "Coding agents and code chat that write, explain and refine software, with people in control."
+      lead: "Coding agents and code chat that write, explain and refine software."
+      items:
+        - name: "HULA"
+          tag: "ICSE 2025 · in production with Atlassian"
+          text: "Human-in-the-loop software development agents. Engineers guide and approve each plan and change."
+        - name: "Code chat agent"
+          tag: "ICSE-SEIP 2027"
+          text: "An effective code chat agent that draws on heterogeneous sources of information."
+        - name: "Code readability study"
+          tag: "ICSME 2025"
+          text: "An industrial case study at Atlassian of code readability in the age of LLMs."
+    - id: verify
+      stage: "03 · Verify"
+      icon: verify
       question: "Can we trust what agents produce?"
-      summary: "Checking agents' work against intent and catching errors and hallucinations, with people kept in the loop."
-    - stage: "03 · Deploy"
-      question: "Is it safe in production?"
-      summary: "Runtime guardrails and security that protect agent-powered systems from misuse and attack."
-    - stage: "04 · Govern"
-      question: "Who is accountable?"
-      summary: "Turning governance principles into controls that can be enforced, measured and audited."
+      summary: "Checking agents' work against intent and catching errors, hallucinations and vulnerabilities."
+      lead: "Checking agents' work against intent, before it reaches production."
+      items:
+        - name: "RovoDev Code Reviewer"
+          tag: "ICSE-SEIP 2026 · in production"
+          text: "Code changes get reviewed and approved 30.8% faster, and 38.7% of its suggestions lead engineers to improve their code."
+        - name: "HalluJudge"
+          tag: "FSE 2026"
+          text: "Detects hallucinated AI review comments before engineers see them."
+        - name: "AgenticSCR"
+          tag: "ASE 2026"
+          text: "An agentic secure code reviewer that catches vulnerabilities as they are introduced."
+        - name: "AgenticRepair"
+          tag: "TSE 2027"
+          text: "Program context engineering for agentic vulnerability repair."
+    - id: govern
+      stage: "04 · Govern"
+      icon: govern
+      question: "Is it safe to run, and who is accountable?"
+      summary: "Guardrails, security and controls that keep agents within their boundaries, measured and auditable."
+      lead: "Guardrails and controls that keep agents within their boundaries."
+      items:
+        - name: "AdaptiveGuard"
+          tag: "ASE 2025"
+          text: "Adaptive runtime safety for LLM-powered software."
+        - name: "DecipherGuard"
+          tag: "APSEC 2026"
+          text: "Safeguards enterprise agentic chatbots from obfuscation-based jailbreak attacks."
+        - name: "SEALGuard"
+          tag: "AIware 2025"
+          text: "Safeguards multilingual conversations in Southeast Asian languages."
+        - name: "RAISE"
+          tag: "CSIRO · $1.2M"
+          text: "A responsible AI software engineering program across three universities and nine industry partners."
   foundations: "This agenda builds on more than a decade of our research on trustworthy AI for software engineering. That work set practical guidelines for building and explaining AI models of software, and was recognised with an ACM SIGSOFT Distinguished Paper Award and a SANER 2025 Most Influential Paper Award."
   path:
     - label: "Step 1"
@@ -57,34 +115,88 @@ research:
   agenda_url: /research/
 
 impact:
+  meaning: "Research impact is the difference research makes beyond academia, to the engineers, organisations and communities that use it. For me that means three things: working with industry from day one, testing ideas inside real products, and measuring what changes for the people who use them."
   fellowship_url: "https://www.monash.edu/about/structure/senior-monash-staff/provost-and-senior-vice-president/professor-tim-dunne/70th-anniversary-fellows"
   flagship:
-    title: "RovoDev Code Reviewer: from research prototype to enterprise product"
-    text: "An LLM code reviewer that works at enterprise scale without fine-tuning. Now part of Atlassian's product, available to a customer base that includes over 80% of the Fortune 500. People still make every merge decision."
+    title: "RovoDev Code Reviewer: from research idea to a product people use"
+    text: "An AI assistant that reviews engineers' code changes and gives them useful feedback, at the scale of a global company. It is now part of Atlassian's product, available to customers that include over 80% of the Fortune 500. People still make every final decision."
     venues: "ICSE-SEIP 2026 · FSE 2026 (HalluJudge)"
     blog_url: ""   # TODO: Atlassian Engineering blog post
     metrics:
       - value: "30.8%"
-        label: "shorter PR cycle time"
+        pct: 30.8
+        label: "faster to get code changes approved"
       - value: "38.7%"
-        label: "of comments led to code changes"
-  tools:
-    - tag: "In production · ICSE 2025"
-      name: "HULA"
-      text: "Human-in-the-loop software development agents with Atlassian. Engineers guide and approve each plan and change."
-    - tag: "Safe to deploy · FSE 2026"
-      name: "HalluJudge"
-      text: "Detects hallucinated AI review comments without a reference answer, before engineers see them."
-    - tag: "Safe to deploy · ASE 2026"
-      name: "AgenticSCR"
-      text: "An autonomous agentic secure code reviewer that catches vulnerabilities while they are being introduced."
-    - tag: "Safe to deploy · ICSME 2026"
-      name: "CodeChat-Eval"
-      text: "Evaluates how LLMs refine code over multi-turn conversations, the way developers really work."
-    - tag: "Where it started · 2022"
-      name: "AIBugHunter"
-      text: "Finds, explains and repairs vulnerabilities in the IDE. 1,000+ VS Code installs; covered by Gizmodo and TechXplore."
-      muted: true
+        pct: 38.7
+        label: "of its suggestions led to better code"
+  leadership:
+    - icon: network
+      title: "Leading programs"
+      text: "Lead investigator of RAISE, a $1.2M CSIRO program across three universities and nine industry partners, and of a $555k National Industry PhD program with Atlassian."
+    - icon: people
+      title: "Growing leaders"
+      text: "13 PhD students supervised. Alumni now lead their own research groups at the University of Adelaide and the University of Melbourne."
+    - icon: paper
+      title: "Serving the field"
+      text: "Associate Editor of IEEE TSE, Area Chair of ICSE 2027 and General Co-Chair of SANER 2028."
+    - icon: trophy
+      title: "Recognised for impact"
+      text: "Monash Dean's Award for Excellence in Research Engagement and Impact (2024), and named top researcher in Software Systems by The Australian Research 2027."
+  journey:
+    - icon: paper
+      label: "Paper"
+      text: "Peer-reviewed at ICSE-SEIP and FSE: LLM code review research built with Atlassian."
+    - icon: pilot
+      label: "Pilot"
+      text: "Tested at large scale inside Atlassian, on real engineers' real work."
+    - icon: product
+      label: "Product"
+      text: "Ships in Atlassian's product, available to customers that include over 80% of the Fortune 500."
+    - icon: people
+      label: "People"
+      text: "Engineers move faster, and people still make every final decision."
+  awards:
+    - year: "2026"
+      text: "Monash 70th Anniversary Fellow (Commercialisation & Enterprise)"
+    - year: "2027"
+      text: "Top researcher in Software Systems, The Australian Research rankings"
+    - year: "2025"
+      text: "SANER Most Influential Paper Award"
+    - year: "2024"
+      text: "Monash Dean's Award for Excellence in Research Engagement and Impact"
+    - year: "2021"
+      text: "ACM SIGSOFT Distinguished Paper Award (ASE)"
+    - year: "2020"
+      text: "Australian Research Council Discovery Early Career Researcher Award (DECRA)"
+  funders:
+    - tag: "Australian Government"
+      name: "Australian Research Council"
+      abbr: "ARC"
+      text: "Discovery Early Career Researcher Award (DECRA)"
+    - tag: "Australian Government"
+      name: "National Industry PhD Program"
+      abbr: "NIPhD"
+      text: "$555k with Atlassian: two PhD scholarships"
+    - tag: "Australian Government"
+      name: "Medical Research Future Fund"
+      abbr: "MRFF"
+      text: "Health research grant (MRFF, 2019, co-investigator)"
+    - tag: "CSIRO"
+      name: "Next Generation Graduates"
+      abbr: "CSIRO"
+      text: "$1.2M RAISE program on responsible AI software engineering, across three universities and nine industry partners"
+    - tag: "Industry"
+      name: "Atlassian"
+      abbr: "ATL"
+      text: "Research partnership behind HULA, RovoDev Code Reviewer and HalluJudge"
+    - tag: "Industry"
+      name: "Transurban"
+      abbr: "TU"
+      text: "Industry collaboration and research partner"
+    - tag: "Monash"
+      name: "Monash AI Institute"
+      abbr: "MAI"
+      text: "Agentic AI governance research"
 
 latest:
   - date: "2026 · Recognition"
@@ -101,7 +213,7 @@ book:
   subtitle: "A Practical Guide for the AI-Native Engineer"
   heading: "Training the next generation of AI-native engineers"
   text: "40,000+ readers so far. It underpins Monash's move to agentic software engineering teaching and the new Bachelor of Agentic Software Engineering."
-  url: ""             # TODO: book URL
+  url: "https://book.agentic-swe.dev"
   subscribe_url: ""   # TODO: newsletter / new-chapter signup
 
 papers:
