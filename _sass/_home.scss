@@ -31,6 +31,24 @@ html[data-theme='dark'] .home {
   --home-card: #1F2024;
 }
 
+body.home-body { padding-top: 0; background: var(--global-bg-color); }
+
+.home-nav { border-bottom: 1px solid #E3E7EF; background: var(--global-bg-color); font-family: Inter, system-ui, sans-serif;
+  a { color: #2B3447; font-weight: 500; font-size: 15px; &:hover { text-decoration: none; color: #2747D8; } }
+}
+html[data-theme='dark'] .home-nav { border-bottom-color: #424246; a { color: #D5DAE5; } }
+.home-nav .home-nav-inner { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
+.home-nav .home-nav-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: var(--global-text-color); }
+.home-nav-links { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.home-nav .home-nav-cta { color: #2747D8; font-weight: 600; }
+html[data-theme='dark'] .home-nav .home-nav-cta { color: #8FA6FF; }
+
+.home-footer { background: #0E1424; color: #A9B3C7; font-size: 14px; font-family: Inter, system-ui, sans-serif;
+  a { color: #C3CBDB; &:hover { color: #FFFFFF; } }
+}
+.home-footer .home-footer-inner { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; padding-top: 40px; padding-bottom: 40px; }
+.home-footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
 .home-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 .home-stack { display: flex; flex-direction: column; gap: 40px; }
 .home-stack-sm { display: flex; flex-direction: column; gap: 28px; }
@@ -83,9 +101,9 @@ html[data-theme='dark'] .home {
   h3 { font-size: 24px; margin-bottom: 10px; }
 }
 .home-foundations-text { flex: 1 1 320px; min-width: 0; }
-.home-path { flex: 2 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.home-path { flex: 2 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .home-path-step { background: var(--home-alt-bg); border-radius: 12px; padding: 18px;
-  &.is-current { background: var(--home-navy); color: #FFFFFF; .home-path-label { color: #8FA6FF; } }
+  &.is-current { background: var(--home-navy); color: #FFFFFF; .home-path-label { color: #8FA6FF; } .home-path-title { color: #FFFFFF; } }
 }
 .home-path-label { font-size: 13px; font-weight: 600; color: var(--home-muted); }
 .home-path-title { font-weight: 600; padding-top: 4px; }
@@ -115,13 +133,13 @@ html[data-theme='dark'] .home {
 .home-chip-accent { background: #E6EBFF; color: #1A2F99; }
 .home-metrics { flex: 1 1 360px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .home-metric { background: var(--home-navy); color: #FFFFFF; border-radius: 12px; padding: 20px; }
-.home-metric-value { font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; line-height: 1; }
+.home-metric-value { color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; line-height: 1; }
 .home-metric-label { font-size: 14px; color: #C3CBDB; padding-top: 8px; }
 
 // Book
 .home-book { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
 .home-book-cover { flex: 1 1 240px; max-width: 280px; aspect-ratio: 3 / 4; background: var(--home-navy); border-radius: 12px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #FFFFFF; }
-.home-book-title { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.1; }
+.home-book-title { color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.1; }
 .home-book-sub { font-size: 14px; color: #C3CBDB; }
 .home-book-text { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 
@@ -135,6 +153,10 @@ html[data-theme='dark'] .home {
   h3 { font-size: 26px; color: #FFFFFF; }
   p { color: #C3CBDB; }
   a { color: #8FA6FF; font-weight: 600; }
+}
+
+@media (max-width: 900px) {
+  .home-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 576px) {
