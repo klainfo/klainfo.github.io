@@ -6,21 +6,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="home-body">
-    <header class="home-nav">
-      <nav class="home-wrap home-nav-inner" aria-label="Main">
-        <a class="home-nav-brand" href="#top">{{ site.title }}</a>
-        <div class="home-nav-links">
-          <a href="#research">Research</a>
-          <a href="#impact">Impact</a>
-          <a href="#papers">Publications</a>
-          <a href="#book">Book</a>
-          <a href="#team">Team</a>
-          <a href="#news">Talks &amp; Media</a>
-          <a href="{{ '/cv/' | relative_url }}">CV</a>
-          <a class="home-nav-cta" href="#engage">Work with us →</a>
-        </div>
-      </nav>
-    </header>
+    {%- include home-nav.html home=true %}
     {%- assign h = site.data.home -%}
     {%- capture mailto -%}mailto:{{ h.team.contact_email }}{%- endcapture -%}
     <main class="home">
@@ -181,17 +167,7 @@
       </section>
 
     </main>
-    <footer class="home-footer">
-      <div class="home-wrap home-footer-inner">
-        <div>Faculty of Information Technology, Monash University, Melbourne, Australia</div>
-        <div class="home-footer-links">
-          {%- if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{% endif %}
-          {%- if site.github_username %}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
-          {%- if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>{% endif %}
-          <a href="mailto:{{ site.email }}">Email</a>
-        </div>
-      </div>
-    </footer>
+    {%- include home-footer.html %}
     {% include scripts/jquery.html %}
     {% include scripts/bootstrap.html %}
     {% include scripts/masonry.html %}

@@ -1,0 +1,45 @@
+---
+---
+<!-- _layouts/bib_card.html : one publication card (used with `bibliography -T bib_card`) -->
+{%- assign venue_full = entry.journal | default: entry.booktitle | strip -%}
+{%- assign abbr = '' -%}
+{%- if venue_full contains '(' -%}
+  {%- assign abbr = venue_full | split: '(' | last | split: ')' | first | strip -%}
+  {%- assign abbr_len = abbr | size -%}
+  {%- if abbr_len > 14 -%}{%- assign abbr = '' -%}{%- endif -%}
+{%- endif -%}
+{%- assign venue_name = venue_full | split: ' (' | first | remove: 'Proceedings of the ' | remove: 'Proceedings of ' -%}
+{%- if entry.type == 'article' -%}{%- assign kind = 'journal' -%}{%- else -%}{%- assign kind = 'conference' -%}{%- endif -%}
+{%- assign stage = nil -%}
+{%- assign yr = entry.year | plus: 0 -%}
+{%- if entry.stage -%}{%- assign stage = entry.stage -%}{%- elsif yr < 2024 -%}{%- assign stage = 'foundations' -%}{%- else -%}{%- assign stage = 'other' -%}{%- endif -%}
+{%- assign link = nil -%}
+{%- if entry.doi -%}{%- assign link = entry.doi | prepend: 'https://doi.org/' -%}{%- elsif entry.url -%}{%- assign link = entry.url -%}{%- endif -%}
+<div class="pub" id="{{ entry.key | replace: ':', '-' | replace: '/', '-' }}" data-year="{{ entry.year }}" data-kind="{{ kind }}" data-stage="{{ stage }}" data-venue="{{ abbr | default: venue_name | escape }}">
+  <div class="pub-badge-col">
+    {%- if abbr != '' -%}{%- assign badge = abbr -%}{%- else -%}{%- assign badge = venue_name -%}{%- endif -%}
+    <span class="pub-badge pub-badge-{{ kind }}" title="{{ venue_name | escape }}">{{ badge }}</span>
+    <span class="pub-year">{{ entry.year }}</span>
+  </div>
+  <div class="pub-main">
+    {%- if entry.award %}<div class="pub-award">★ {{ entry.award }}</div>{% endif %}
+    <div class="pub-title">{% if link %}<a href="{{ link }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</div>
+    <div class="pub-authors">
+      {%- assign n = entry.author_array | size -%}
+      {%- assign shown = n -%}
+      {%- if n > 8 -%}{%- assign shown = 6 -%}{%- endif -%}
+      {%- for author in entry.author_array limit: shown -%}
+        {%- if author.last contains 'Tantithamthavorn' -%}<strong>{{ author.first }} {{ author.last }}</strong>{%- else -%}{{ author.first }} {{ author.last }}{%- endif -%}{%- unless forloop.last -%}, {% endunless -%}
+      {%- endfor -%}
+      {%- if n > shown -%}
+        <span class="pub-more-text" hidden>{%- for author in entry.author_array offset: shown -%}, {% if author.last contains 'Tantithamthavorn' %}<strong>{{ author.first }} {{ author.last }}</strong>{% else %}{{ author.first }} {{ author.last }}{% endif %}{%- endfor -%}</span>
+        <button type="button" class="pub-more" aria-expanded="false">+{{ n | minus: shown }} more</button>
+      {%- endif -%}
+    </div>
+    <div class="pub-venue">{{ venue_name }}{% if entry.volume %}, vol. {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% endif %}{% if entry.pages %}, pp. {{ entry.pages | replace: '--', '–' }}{% endif %}</div>
+    <div class="pub-links">
+      {%- if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif -%}
+      {%- if entry.url and entry.url != link %}<a href="{{ entry.url }}">Link</a>{% endif -%}
+    </div>
+  </div>
+</div>

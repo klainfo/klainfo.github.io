@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+  <head>
+  {% include head.html %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="home-body">
+    {%- include home-nav.html home=false %}
+    <main class="home">
+      <section class="home-hero home-pagehero">
+        <div class="home-wrap home-stack-sm">
+          <div class="home-eyebrow home-eyebrow-dark">{{ page.eyebrow }}</div>
+          <h1>{{ page.heading }}</h1>
+          <p class="home-lead">{{ page.lead }}</p>
+        </div>
+      </section>
+      {{ content }}
+    </main>
+    {%- include home-footer.html %}
+    {% include scripts/jquery.html %}
+    {% include scripts/bootstrap.html %}
+    {% include scripts/masonry.html %}
+    {% include scripts/misc.html %}
+    {% include scripts/badges.html %}
+    {% include scripts/mathjax.html %}
+    {% include scripts/analytics.html %}
+    {% include scripts/progressBar.html %}
+  </body>
+</html>

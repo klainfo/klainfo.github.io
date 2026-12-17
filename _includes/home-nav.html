@@ -1,0 +1,16 @@
+{%- assign hm = include.home -%}
+<header class="home-nav">
+  <nav class="home-wrap home-nav-inner" aria-label="Main">
+    <a class="home-nav-brand" href="{% if hm %}#top{% else %}{{ '/' | relative_url }}{% endif %}">{{ site.title }}</a>
+    <div class="home-nav-links">
+      <a href="{% if hm %}#research{% else %}{{ '/research/' | relative_url }}{% endif %}"{% if page.permalink == '/research/' %} aria-current="page"{% endif %}>Research</a>
+      <a href="{% if hm %}#impact{% else %}{{ '/impact/' | relative_url }}{% endif %}"{% if page.permalink == '/impact/' %} aria-current="page"{% endif %}>Impact</a>
+      <a href="{% if hm %}#papers{% else %}{{ '/publications/' | relative_url }}{% endif %}">Publications</a>
+      <a href="{% if hm %}#book{% else %}{{ '/#book' | relative_url }}{% endif %}">Book</a>
+      <a href="{% if hm %}#team{% else %}{{ '/team/' | relative_url }}{% endif %}">Team</a>
+      <a href="{% if hm %}#news{% else %}{{ '/news/' | relative_url }}{% endif %}">Talks &amp; Media</a>
+      <a href="{{ '/cv/' | relative_url }}">CV</a>
+      <a class="home-nav-cta" href="{% if hm %}#engage{% else %}{{ '/#engage' | relative_url }}{% endif %}">Work with us →</a>
+    </div>
+  </nav>
+</header>

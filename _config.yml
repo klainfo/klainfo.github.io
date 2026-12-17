@@ -258,7 +258,7 @@ display_tags: ['formatting', 'images', 'links', 'math', 'code'] # this tags will
 scholar:
 
   last_name: [Tantithamthavorn]
-  first_name: [Chakkrit]
+  first_name: [Chakkrit, Kla]
 
   style: apa
   locale: en

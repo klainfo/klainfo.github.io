@@ -1,0 +1,11 @@
+<footer class="home-footer">
+  <div class="home-wrap home-footer-inner">
+    <div>Faculty of Information Technology, Monash University, Melbourne, Australia</div>
+    <div class="home-footer-links">
+      {%- if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{% endif %}
+      {%- if site.github_username %}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
+      {%- if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>{% endif %}
+      <a href="mailto:{{ site.email }}">Email</a>
+    </div>
+  </div>
+</footer>
