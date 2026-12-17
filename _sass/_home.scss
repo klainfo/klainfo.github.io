@@ -72,7 +72,7 @@ html[data-theme='dark'] .home-nav .home-nav-cta { color: #8FA6FF; }
 }
 .home-lead { font-size: 19px; color: #C3CBDB; max-width: 680px; }
 .home-credentials { font-size: 14px; color: #A9B3C7; }
-.home-portrait { flex: 1 1 260px; max-width: 320px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.home-portrait { flex: 1 1 260px; max-width: 320px; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 20%; border-radius: 50%; }
 
 .home-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 .home-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; font-weight: 600; border-radius: 8px;
