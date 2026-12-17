@@ -10,14 +10,12 @@
 {%- endif -%}
 {%- assign venue_name = venue_full | split: ' (' | first | remove: 'Proceedings of the ' | remove: 'Proceedings of ' -%}
 {%- if entry.type == 'article' -%}{%- assign kind = 'journal' -%}{%- else -%}{%- assign kind = 'conference' -%}{%- endif -%}
-{%- assign stage = nil -%}
-{%- assign yr = entry.year | plus: 0 -%}
-{%- if entry.stage -%}{%- assign stage = entry.stage -%}{%- elsif yr < 2024 -%}{%- assign stage = 'foundations' -%}{%- else -%}{%- assign stage = 'other' -%}{%- endif -%}
+{%- assign themes_attr = entry.themes | default: 'other' | replace: ',', ' ' | strip -%}
 {%- assign link = nil -%}
 {%- if entry.doi -%}{%- assign link = entry.doi | prepend: 'https://doi.org/' -%}{%- elsif entry.url -%}{%- assign link = entry.url -%}{%- endif -%}
 {%- assign vgroup = abbr | default: venue_name -%}
 {%- if vgroup == 'ICSE-SEIP' -%}{%- assign vgroup = 'ICSE' -%}{%- elsif vgroup == 'ESEC/FSE' -%}{%- assign vgroup = 'FSE' -%}{%- endif -%}
-<div class="pub" id="{{ entry.key | replace: ':', '-' | replace: '/', '-' }}" data-year="{{ entry.year }}" data-kind="{{ kind }}" data-stage="{{ stage }}" data-award="{{ entry.award | escape }}" data-cites="{{ entry.citations | default: 0 }}" data-venue="{{ vgroup | escape }}">
+<div class="pub" id="{{ entry.key | replace: ':', '-' | replace: '/', '-' }}" data-year="{{ entry.year }}" data-kind="{{ kind }}" data-themes="{{ themes_attr }}" data-award="{{ entry.award | escape }}" data-cites="{{ entry.citations | default: 0 }}" data-venue="{{ vgroup | escape }}">
   <div class="pub-badge-col">
     {%- if abbr != '' -%}{%- assign badge = abbr -%}{%- else -%}{%- assign badge = venue_name -%}{%- endif -%}
     <span class="pub-badge pub-badge-{{ kind }}" title="{{ venue_name | escape }}">{{ badge }}</span>
@@ -42,8 +40,8 @@
     <div class="pub-links">
       {%- if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif -%}
       {%- if entry.url and entry.url != link %}<a href="{{ entry.url }}">Link</a>{% endif -%}
-      {%- if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif -%}
-      {%- if entry.pdf and entry.arxiv == nil %}<a href="{{ entry.pdf }}">PDF</a>{% endif -%}
+      {%- if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">Preprint</a>{% endif -%}
+      {%- if entry.pdf and entry.arxiv == nil %}<a href="{{ entry.pdf }}">Preprint</a>{% endif -%}
       {%- if entry.citations and entry.citations != "0" %}<span class="pub-cites" title="Citations (OpenAlex)">Cited by {{ entry.citations }}</span>{% endif -%}
     </div>
   </div>

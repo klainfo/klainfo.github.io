@@ -19,7 +19,7 @@ nav_order: 4
   <div class="pubs-sum-grid">
     <div>
       <h2 class="pubs-sum-title">By theme</h2>
-      <p class="pubs-sum-note">Our research agenda, from building agents to governing them. Select a theme to filter the list.</p>
+      <p class="pubs-sum-note">Our research agenda. A paper can belong to more than one theme. Select a theme to filter the list.</p>
       <div class="pubs-themes" id="sum-themes"></div>
     </div>
     <div>
@@ -65,13 +65,16 @@ nav_order: 4
 <script>
 (function () {
   var STAGES = [
-    ['develop', 'Develop', 'Is it built right?'],
-    ['verify', 'Verify', 'Can we trust what agents produce?'],
-    ['deploy', 'Deploy', 'Is it safe in production?'],
-    ['govern', 'Govern', 'Who is accountable?'],
-    ['foundations', 'Foundations', 'Trustworthy AI for software engineering'],
-    ['beyond', 'Beyond software', 'Health, space and education'],
-    ['other', 'Education and other', 'Teaching, peer review and community']
+    ['coding', 'Coding Agents', 'Code generation and completion'],
+    ['review', 'Agentic Code Review', 'Reviewing code and changes'],
+    ['vuln', 'Agentic Vulnerability', 'Detecting and repairing vulnerabilities'],
+    ['testing', 'Agentic Software Testing', 'Test generation and fuzzing'],
+    ['chat', 'Agentic Code Chat', 'Conversational coding assistants'],
+    ['aisec', 'AI Security', 'Guardrails, jailbreaks and data exposure'],
+    ['defect', 'Defect Prediction & Quality', 'Predicting where bugs are'],
+    ['xai', 'Explainable AI for SE', 'Making models explain themselves'],
+    ['responsible', 'Responsible AI & Governance', 'Ethics, fairness and MLOps'],
+    ['other', 'Education & Other', 'Teaching, health, space and community']
   ];
   var STAGE_NAME = {};
   STAGES.forEach(function (s) { STAGE_NAME[s[0]] = s[1]; });
@@ -105,7 +108,7 @@ nav_order: 4
   // ---- counts ----
   var byStage = {}, byVenue = {}, byKind = { conference: 0, journal: 0 }, cites = 0;
   cards.forEach(function (c) {
-    byStage[c.dataset.stage] = (byStage[c.dataset.stage] || 0) + 1;
+    c.dataset.themes.split(/\s+/).forEach(function (th) { if (th) byStage[th] = (byStage[th] || 0) + 1; });
     byVenue[c.dataset.venue] = (byVenue[c.dataset.venue] || 0) + 1;
     byKind[c.dataset.kind] = (byKind[c.dataset.kind] || 0) + 1;
     cites += parseInt(c.dataset.cites, 10) || 0;
@@ -175,7 +178,7 @@ nav_order: 4
     var shown = 0;
     cards.forEach(function (c) {
       var ok = (state.kind === 'all' || c.dataset.kind === state.kind) &&
-               (state.stage === 'all' || c.dataset.stage === state.stage) &&
+               (state.stage === 'all' || (' ' + c.dataset.themes + ' ').indexOf(' ' + state.stage + ' ') !== -1) &&
                (state.venue === 'all' || c.dataset.venue === state.venue) &&
                (!term || c.textContent.toLowerCase().indexOf(term) !== -1);
       (c.closest('li') || c).hidden = !ok;
