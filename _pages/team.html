@@ -1,0 +1,87 @@
+---
+layout: section
+permalink: /team/
+title: team
+description: The PhD researchers and alumni of the Software Engineering and AI research group at Monash University.
+eyebrow: Team
+heading: The people behind the research
+lead: "PhD researchers and alumni building trustworthy AI agents for software, many of them working with industry partners."
+nav: true
+nav_order: 4
+---
+{%- assign h = site.data.home -%}
+{%- assign t = site.data.team -%}
+
+<section>
+<div class="home-wrap home-stack">
+<div class="team-lead">
+<img class="team-lead-photo" src="{{ '/assets/img/chakkrit.png' | relative_url }}" alt="Portrait of A/Prof Kla Tantithamthavorn" width="320" height="320">
+<div class="team-lead-text">
+<div class="home-eyebrow">Team lead</div>
+<h2>A/Prof Kla Tantithamthavorn</h2>
+<p class="home-body">Associate Professor in the Faculty of Information Technology at Monash University, and Monash 70th Anniversary Fellow (Commercialisation &amp; Enterprise). I lead a research group that helps enterprise organisations ship AI agents to production safely.</p>
+<div class="home-chips">
+<a class="home-chip" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
+<a class="home-chip" href="https://github.com/{{ site.github_username }}">GitHub</a>
+<a class="home-chip" href="mailto:{{ h.team.contact_email }}">Email</a>
+</div>
+</div>
+</div>
+<div class="team-stats">
+<div><div class="home-stat-value">{{ t.alumni | size }}</div><div class="home-stat-label">PhD graduates</div></div>
+<div><div class="home-stat-value">{{ t.current | size }}</div><div class="home-stat-label">current PhD researchers</div></div>
+<div><div class="home-stat-value">2</div><div class="home-stat-label">industry PhDs embedded with Atlassian</div></div>
+</div>
+</div>
+</section>
+
+<section class="home-alt">
+<div class="home-wrap home-stack">
+<div class="home-narrow">
+<div class="home-eyebrow">Current</div>
+<h2>PhD researchers</h2>
+</div>
+<div class="team-grid">
+{%- for m in t.current %}
+<article class="home-card team-card">
+<img class="team-photo" src="{{ '/assets/supervision/' | append: m.img | relative_url }}" alt="Portrait of {{ m.name }}" width="96" height="96" loading="lazy">
+<h3>{{ m.name }}</h3>
+<div class="team-meta">PhD {{ m.years }} · {{ m.role }}</div>
+<p class="team-focus"><b>Research:</b> {{ m.focus }}</p>
+{%- if m.scholar %}<a class="home-link" href="{{ m.scholar }}">Google Scholar →</a>{% endif %}
+</article>
+{%- endfor %}
+</div>
+</div>
+</section>
+
+<section>
+<div class="home-wrap home-stack">
+<div class="home-narrow">
+<div class="home-eyebrow">Alumni</div>
+<h2>Where our graduates go</h2>
+<p class="home-body" style="margin-top: 16px">Our PhD graduates now work in universities and in industry, in Australia and abroad.</p>
+</div>
+<div class="team-grid">
+{%- for m in t.alumni %}
+<article class="home-card team-card">
+<img class="team-photo" src="{{ '/assets/supervision/' | append: m.img | relative_url }}" alt="Portrait of {{ m.name }}" width="96" height="96" loading="lazy">
+<h3>{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h3>
+<div class="team-meta">PhD {{ m.years }} · {{ m.role }}</div>
+<div class="team-now"><span class="home-card-tag">Now</span>{% if m.now_url %}<a href="{{ m.now_url }}">{{ m.now }}</a>{% else %}{{ m.now }}{% endif %}</div>
+<p class="team-focus"><b>Thesis:</b> {% if m.thesis_url %}<a href="{{ m.thesis_url }}">{{ m.thesis }}</a>{% else %}{{ m.thesis }}{% endif %}</p>
+{%- if m.scholar %}<a class="home-link" href="{{ m.scholar }}">Google Scholar →</a>{% endif %}
+</article>
+{%- endfor %}
+</div>
+</div>
+</section>
+
+<section class="home-alt">
+<div class="home-wrap">
+<div class="home-cta-band">
+<div><h3>{{ h.team.join_heading }}</h3><p>{{ h.team.join_text }}</p></div>
+<a class="home-btn home-btn-light" href="mailto:{{ h.team.contact_email }}">Ask about openings</a>
+</div>
+</div>
+</section>
