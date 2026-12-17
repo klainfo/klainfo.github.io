@@ -1,15 +1,18 @@
 # Content for the Team page (_pages/team.html). Photos are in assets/supervision/.
 current:
-  - name: "Ray Yang"
+  - name: "Rui Yang"
     img: rui-yang.png
     years: "2024 to present"
     role: "Main supervisor"
-    focus: "Enhancing LLM guardrails"
-  - name: "Saranya Alagarsamy"
-    img: saranya.png
-    years: "2022 to present"
-    role: "Main supervisor"
-    focus: "Test generation with large language models"
+    focus: "Guardrails and runtime safety for LLM-powered software"
+  - name: "Beiqi Zhang"
+  - name: "Alex Xun Sun"
+  - name: "William De Michelle"
+    focus: "AI-generated pull requests and documentation drift"
+  - name: "Nishant Abhishek"
+    focus: "Agentic vulnerability hunting"
+  - name: "Fanyu Wang"
+    focus: "Requirements and acceptance testing for AI software"
 
 alumni:
   - name: "Dr Michael Fu"
@@ -46,6 +49,10 @@ alumni:
     thesis: "Towards the Design and Evaluation of Practical Automated Software Development Tools"
     now: "A2I2, Deakin University"
     scholar: "https://scholar.google.com.au/citations?user=Yzpk-0AAAAAJ&hl=en&oi=ao"
+  - name: "Dr Saranya Alagarsamy"
+    img: saranya.png
+    years: "2022 to 2025"
+    role: "Main supervisor"
   - name: "Dr Yang Hong"
     img: yang-hong.png
     years: "2021 to 2024"

@@ -451,3 +451,4 @@ a.home-chip { text-decoration: none; transition: background 0.2s ease; &:hover {
 .team-focus { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--home-muted); }
 .team-card .home-link { margin-top: auto; padding-top: 8px; }
 .home-footer .home-footer-inner > div:first-child { color: #A9B3C7; }
+.team-initials { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #2747D8, #6A86FF); color: #FFFFFF; font: 700 28px "Space Grotesk", sans-serif; letter-spacing: 0.02em; border-color: transparent; }

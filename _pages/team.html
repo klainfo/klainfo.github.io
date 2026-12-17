@@ -44,10 +44,17 @@ nav_order: 4
 <div class="team-grid">
 {%- for m in t.current %}
 <article class="home-card team-card">
+{%- if m.img %}
 <img class="team-photo" src="{{ '/assets/supervision/' | append: m.img | relative_url }}" alt="Portrait of {{ m.name }}" width="96" height="96" loading="lazy">
+{%- else %}
+{%- assign parts = m.name | split: ' ' %}
+<span class="team-photo team-initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>
+{%- endif %}
 <h3>{{ m.name }}</h3>
-<div class="team-meta">PhD {{ m.years }} · {{ m.role }}</div>
+<div class="team-meta">{% if m.years %}PhD {{ m.years }} · {{ m.role }}{% else %}PhD researcher{% endif %}</div>
+{%- if m.focus %}
 <p class="team-focus"><b>Research:</b> {{ m.focus }}</p>
+{%- endif %}
 {%- if m.scholar %}<a class="home-link" href="{{ m.scholar }}">Google Scholar →</a>{% endif %}
 </article>
 {%- endfor %}
@@ -68,8 +75,12 @@ nav_order: 4
 <img class="team-photo" src="{{ '/assets/supervision/' | append: m.img | relative_url }}" alt="Portrait of {{ m.name }}" width="96" height="96" loading="lazy">
 <h3>{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h3>
 <div class="team-meta">PhD {{ m.years }} · {{ m.role }}</div>
+{%- if m.now %}
 <div class="team-now"><span class="home-card-tag">Now</span>{% if m.now_url %}<a href="{{ m.now_url }}">{{ m.now }}</a>{% else %}{{ m.now }}{% endif %}</div>
+{%- endif %}
+{%- if m.thesis %}
 <p class="team-focus"><b>Thesis:</b> {% if m.thesis_url %}<a href="{{ m.thesis_url }}">{{ m.thesis }}</a>{% else %}{{ m.thesis }}{% endif %}</p>
+{%- endif %}
 {%- if m.scholar %}<a class="home-link" href="{{ m.scholar }}">Google Scholar →</a>{% endif %}
 </article>
 {%- endfor %}
