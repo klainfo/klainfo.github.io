@@ -15,14 +15,14 @@
 {%- if entry.stage -%}{%- assign stage = entry.stage -%}{%- elsif yr < 2024 -%}{%- assign stage = 'foundations' -%}{%- else -%}{%- assign stage = 'other' -%}{%- endif -%}
 {%- assign link = nil -%}
 {%- if entry.doi -%}{%- assign link = entry.doi | prepend: 'https://doi.org/' -%}{%- elsif entry.url -%}{%- assign link = entry.url -%}{%- endif -%}
-<div class="pub" id="{{ entry.key | replace: ':', '-' | replace: '/', '-' }}" data-year="{{ entry.year }}" data-kind="{{ kind }}" data-stage="{{ stage }}" data-venue="{{ abbr | default: venue_name | escape }}">
+<div class="pub" id="{{ entry.key | replace: ':', '-' | replace: '/', '-' }}" data-year="{{ entry.year }}" data-kind="{{ kind }}" data-stage="{{ stage }}" data-award="{{ entry.award | escape }}" data-cites="{{ entry.citations | default: 0 }}" data-venue="{{ abbr | default: venue_name | escape }}">
   <div class="pub-badge-col">
     {%- if abbr != '' -%}{%- assign badge = abbr -%}{%- else -%}{%- assign badge = venue_name -%}{%- endif -%}
     <span class="pub-badge pub-badge-{{ kind }}" title="{{ venue_name | escape }}">{{ badge }}</span>
     <span class="pub-year">{{ entry.year }}</span>
   </div>
   <div class="pub-main">
-    {%- if entry.award %}<div class="pub-award">★ {{ entry.award }}</div>{% endif %}
+    {%- if entry.award %}<div class="pub-award" title="Award"><svg class="pub-trophy" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3a1 1 0 0 1 1 1v1a5 5 0 0 1-4.1 4.9A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1a5 5 0 0 1-3.9-4A5 5 0 0 1 3 7V6a1 1 0 0 1 1-1h3V3Zm-2 4a3 3 0 0 0 2 2.8V7H5Zm12 2.8A3 3 0 0 0 19 7h-2v2.8Z"/></svg><span>{{ entry.award }}</span></div>{% endif %}
     <div class="pub-title">{% if link %}<a href="{{ link }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</div>
     <div class="pub-authors">
       {%- assign n = entry.author_array | size -%}
@@ -40,6 +40,9 @@
     <div class="pub-links">
       {%- if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif -%}
       {%- if entry.url and entry.url != link %}<a href="{{ entry.url }}">Link</a>{% endif -%}
+      {%- if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif -%}
+      {%- if entry.pdf and entry.arxiv == nil %}<a href="{{ entry.pdf }}">PDF</a>{% endif -%}
+      {%- if entry.citations and entry.citations != "0" %}<span class="pub-cites" title="Citations (OpenAlex)">Cited by {{ entry.citations }}</span>{% endif -%}
     </div>
   </div>
 </div>
