@@ -1,0 +1,137 @@
+# Content for the homepage (layout: home). Edit text here; the layout is in _layouts/home.html.
+# Leave a `url` empty to hide that link or button.
+
+hero:
+  eyebrow: "Agentic Software Engineering · from research to enterprise practice"
+  headline: "AI agents you can trust."
+  lead: "I do research to help enterprise organisations ship AI agents to production safely: faster delivery, lower risk, and humans in control."
+  credentials: "Monash 70th Anniversary Fellow (Commercialisation &amp; Enterprise) · Associate Editor, IEEE TSE · Area Chair, ICSE 2027 · General Co-Chair, SANER 2028"
+  portrait: chakkrit.png
+
+stats:
+  - value: "#1"
+    label: "in Australia for Software Systems, The Australian Research 2027"
+  - value: "$3M"
+    label: "in research funding secured"
+  - value: "10,000+"
+    label: "Google Scholar citations"
+  - value: "40,000+"
+    label: "readers of my open book on agentic SE"
+
+research:
+  definition: "The discipline of developing, verifying, deploying and governing software in which AI agents act autonomously, covering both agents that build software and software built around agents."
+  intro: "When AI agents act beyond their intended boundaries, whether in a codebase, a customer conversation or a clinical workflow, a routine task can become a crisis. By <b>safe</b>, we mean agents that stay within their boundaries, produce verifiable work, resist attack, and remain under human oversight."
+  pillars:
+    - stage: "01 · Develop"
+      question: "Is it built right?"
+      summary: "Requirements, testing and engineering methods for software that contains AI agents."
+    - stage: "02 · Verify"
+      question: "Can we trust what agents produce?"
+      summary: "Checking agents' work against intent and catching errors and hallucinations, with people kept in the loop."
+    - stage: "03 · Deploy"
+      question: "Is it safe in production?"
+      summary: "Runtime guardrails and security that protect agent-powered systems from misuse and attack."
+    - stage: "04 · Govern"
+      question: "Who is accountable?"
+      summary: "Turning governance principles into controls that can be enforced, measured and audited."
+  foundations: "This agenda builds on more than a decade of our research on trustworthy AI for software engineering. That work set practical guidelines for building and explaining AI models of software, and was recognised with an ACM SIGSOFT Distinguished Paper Award and a SANER 2025 Most Influential Paper Award."
+  path:
+    - label: "Step 1"
+      title: "Explainable AI for software engineering"
+    - label: "Step 2"
+      title: "AI for software security"
+    - label: "Step 3"
+      title: "Responsible and safe LLM software"
+    - label: "Now"
+      title: "Agentic software engineering"
+      current: true
+  beyond:
+    - title: "Enterprise assistants"
+      text: "Safeguarding agentic chatbots and virtual assistants against misuse and attack"
+    - title: "Healthcare"
+      text: "Emergency department wait-time prediction in use at several Australian hospitals"
+    - title: "Space industry"
+      text: "AI-powered retrieval that turns domain documents into requirements"
+    - title: "Multilingual communities"
+      text: "Safeguards for AI conversations in Southeast Asian languages"
+  agenda_url: /research/
+
+impact:
+  fellowship_url: "https://www.monash.edu/about/structure/senior-monash-staff/provost-and-senior-vice-president/professor-tim-dunne/70th-anniversary-fellows"
+  flagship:
+    title: "RovoDev Code Reviewer: from research prototype to enterprise product"
+    text: "An LLM code reviewer that works at enterprise scale without fine-tuning. Now part of Atlassian's product, available to a customer base that includes over 80% of the Fortune 500. People still make every merge decision."
+    venues: "ICSE-SEIP 2026 · FSE 2026 (HalluJudge)"
+    blog_url: ""   # TODO: Atlassian Engineering blog post
+    metrics:
+      - value: "30.8%"
+        label: "shorter PR cycle time"
+      - value: "38.7%"
+        label: "of comments led to code changes"
+  tools:
+    - tag: "In production · ICSE 2025"
+      name: "HULA"
+      text: "Human-in-the-loop software development agents with Atlassian. Engineers guide and approve each plan and change."
+    - tag: "Safe to deploy · FSE 2026"
+      name: "HalluJudge"
+      text: "Detects hallucinated AI review comments without a reference answer, before engineers see them."
+    - tag: "Safe to deploy · ASE 2026"
+      name: "AgenticSCR"
+      text: "An autonomous agentic secure code reviewer that catches vulnerabilities while they are being introduced."
+    - tag: "Safe to deploy · ICSME 2026"
+      name: "CodeChat-Eval"
+      text: "Evaluates how LLMs refine code over multi-turn conversations, the way developers really work."
+    - tag: "Where it started · 2022"
+      name: "AIBugHunter"
+      text: "Finds, explains and repairs vulnerabilities in the IDE. 1,000+ VS Code installs; covered by Gizmodo and TechXplore."
+      muted: true
+
+latest:
+  - date: "2026 · Recognition"
+    text: "Appointed Monash 70th Anniversary Fellow (Commercialisation &amp; Enterprise)"
+  - date: "2026 · Industry"
+    text: "RovoDev Code Reviewer ships in Atlassian's product, featured on the Atlassian Engineering blog"
+  - date: "2026 · Ranking"
+    text: "Named top researcher in Software Systems, The Australian Research 2027"
+  - date: "2026 · Funding"
+    text: "$555k National Industry PhD Program with Atlassian: two PhD scholarships open"
+
+book:
+  title: "Agentic Software Engineering"
+  subtitle: "A Practical Guide for the AI-Native Engineer"
+  heading: "Training the next generation of AI-native engineers"
+  text: "40,000+ readers so far. It underpins Monash's move to agentic software engineering teaching and the new Bachelor of Agentic Software Engineering."
+  url: ""             # TODO: book URL
+  subscribe_url: ""   # TODO: newsletter / new-chapter signup
+
+papers:
+  - venue: "ICSE-SEIP 2026"
+    title: "RovoDev Code Reviewer: A Large-Scale Online Evaluation of LLM-based Code Review Automation at Atlassian"
+  - venue: "FSE 2026"
+    title: "HalluJudge: A Reference-Free Hallucination Detection for Context Misalignment in Code Review Automation"
+  - venue: "ASE 2026"
+    title: "AgenticSCR: An Autonomous Agentic Secure Code Review for Immature Vulnerabilities Detection"
+  - venue: "ASE 2026"
+    title: "Agentic Code Review in the Terminal: A Trajectory-Level Analysis of Behavior, Cost, and Human-Alignment"
+  - venue: "ICSE 2025"
+    title: "Human-In-the-Loop Software Development Agents"
+
+team:
+  text: "Five PhD researchers working with Atlassian and other partners. Recent alumni lead their own groups: Dr Yue Liu (University of Adelaide) and Dr Michael Fu (University of Melbourne)."
+  join_heading: "3 funded PhD scholarships"
+  join_text: "Two industry PhDs embedded with Atlassian (National Industry PhD Program) and one on agentic AI governance (Monash AI Institute)."
+  contact_email: chakkrit@monash.edu
+
+engage:
+  - title: "Industry partners"
+    text: "Ship AI agents to production safely, with research built around your engineering data and teams."
+    link: "Start a partnership →"
+  - title: "Prospective students"
+    text: "PhD and research master's projects in agentic software engineering, many with industry placements."
+    link: "Apply →"
+  - title: "Speaking &amp; media"
+    text: "Keynotes, panels and expert commentary on AI agents, trust, safety and governance."
+    link: "Get in touch →"
+  - title: "Researchers in other fields"
+    text: "Deploying agents in health, finance, law or government? Let's make them verifiable and governable together."
+    link: "Collaborate →"

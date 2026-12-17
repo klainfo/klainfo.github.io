@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+  <head>
+  {% include head.html %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    {%- include header.html %}
+    {%- assign h = site.data.home -%}
+    {%- capture mailto -%}mailto:{{ h.team.contact_email }}{%- endcapture -%}
+    <main class="home">
+
+      <section class="home-hero" id="top">
+        <div class="home-wrap home-hero-grid">
+          <div class="home-hero-text">
+            <div class="home-eyebrow home-eyebrow-dark">{{ h.hero.eyebrow }}</div>
+            <h1>{{ h.hero.headline }}</h1>
+            <p class="home-lead">{{ h.hero.lead }}</p>
+            <div class="home-buttons">
+              <a class="home-btn home-btn-light" href="#research">Read the research agenda</a>
+              <a class="home-btn home-btn-outline" href="#engage">Work with us</a>
+            </div>
+            <div class="home-credentials">{{ h.hero.credentials }}</div>
+          </div>
+          <img class="home-portrait" src="{{ h.hero.portrait | prepend: '/assets/img/' | relative_url }}" alt="Portrait of {{ site.first_name }} {{ site.last_name }}">
+        </div>
+      </section>
+
+      <section class="home-stats">
+        <div class="home-wrap home-stats-grid">
+          {%- for s in h.stats %}
+          <div><div class="home-stat-value">{{ s.value }}</div><div class="home-stat-label">{{ s.label }}</div></div>
+          {%- endfor %}
+        </div>
+      </section>
+
+      <section id="research">
+        <div class="home-wrap home-stack">
+          <div class="home-narrow">
+            <div class="home-eyebrow">Research agenda</div>
+            <h2>Agentic Software Engineering</h2>
+            <p class="home-definition">{{ h.research.definition }}</p>
+            <p class="home-body">{{ h.research.intro }}</p>
+          </div>
+          <div class="home-pillars">
+            {%- for p in h.research.pillars %}
+            <div class="home-pillar"><div class="home-pillar-stage">{{ p.stage }}</div><h3>{{ p.question }}</h3><p>{{ p.summary }}</p></div>
+            {%- endfor %}
+          </div>
+          <div class="home-foundations">
+            <div class="home-foundations-text"><h3>Foundations</h3><p>{{ h.research.foundations }}</p></div>
+            <div class="home-path">
+              {%- for step in h.research.path %}
+              <div class="home-path-step{% if step.current %} is-current{% endif %}"><div class="home-path-label">{{ step.label }}</div><div class="home-path-title">{{ step.title }}</div></div>
+              {%- endfor %}
+            </div>
+          </div>
+          <div class="home-panel">
+            <div><h3>Beyond software</h3><p class="home-muted">The same methods make agents safe wherever they are deployed.</p></div>
+            <div class="home-grid-4">
+              {%- for b in h.research.beyond %}
+              <div class="home-card"><div class="home-card-title">{{ b.title }}</div><div class="home-card-text">{{ b.text }}</div></div>
+              {%- endfor %}
+            </div>
+          </div>
+          <a class="home-link" href="{{ h.research.agenda_url | relative_url }}">Read the full research agenda →</a>
+        </div>
+      </section>
+
+      <section id="impact" class="home-alt">
+        <div class="home-wrap home-stack">
+          <div class="home-split">
+            <div>
+              <div class="home-eyebrow">From research to enterprise practice</div>
+              <h2>Monash 70th Anniversary Fellow (Commercialisation &amp; Enterprise)</h2>
+            </div>
+            <p class="home-body">In 2026, Monash University appointed me a <a href="{{ h.impact.fellowship_url }}">70th Anniversary Fellow</a> in Commercialisation &amp; Enterprise. The University makes this appointment to recognise and promote research impact and translation: turning research into practice that industry and society use. My group has a ten-year record of doing this.</p>
+          </div>
+          <article class="home-flagship">
+            <div class="home-flagship-text">
+              <div class="home-chips"><span class="home-chip home-chip-accent">In production</span><span class="home-chip">with Atlassian</span></div>
+              <h3>{{ h.impact.flagship.title }}</h3>
+              <p>{{ h.impact.flagship.text }}</p>
+              <div class="home-small">{{ h.impact.flagship.venues }}{% if h.impact.flagship.blog_url != "" %} · <a href="{{ h.impact.flagship.blog_url }}">Atlassian Engineering blog →</a>{% endif %}</div>
+            </div>
+            <div class="home-metrics">
+              {%- for m in h.impact.flagship.metrics %}
+              <div class="home-metric"><div class="home-metric-value">{{ m.value }}</div><div class="home-metric-label">{{ m.label }}</div></div>
+              {%- endfor %}
+            </div>
+          </article>
+          <div class="home-grid-5">
+            {%- for t in h.impact.tools %}
+            <div class="home-card"><div class="home-card-tag{% if t.muted %} is-muted{% endif %}">{{ t.tag }}</div><h3>{{ t.name }}</h3><p class="home-card-text">{{ t.text }}</p></div>
+            {%- endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section id="news">
+        <div class="home-wrap home-stack-sm">
+          <div class="home-heading-row"><h2>Latest</h2><a class="home-link" href="{{ '/news/' | relative_url }}">All news →</a></div>
+          <div class="home-grid-4">
+            {%- for n in h.latest %}
+            <div class="home-card"><div class="home-card-tag is-muted">{{ n.date }}</div><p class="home-news-text">{{ n.text }}</p></div>
+            {%- endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section id="book" class="home-alt">
+        <div class="home-wrap home-book">
+          <div class="home-book-cover">
+            <div class="home-eyebrow home-eyebrow-dark">Open book</div>
+            <div class="home-book-title">{{ h.book.title }}</div>
+            <div class="home-book-sub">{{ h.book.subtitle }}</div>
+          </div>
+          <div class="home-book-text">
+            <div class="home-eyebrow">Free online book</div>
+            <h2>{{ h.book.heading }}</h2>
+            <p class="home-body">{{ h.book.text }}</p>
+            <div class="home-buttons">
+              {%- if h.book.url != "" %}<a class="home-btn home-btn-accent" href="{{ h.book.url }}">Read the book</a>{% endif %}
+              {%- if h.book.subscribe_url != "" %}<a class="home-btn home-btn-ghost" href="{{ h.book.subscribe_url }}">Get new chapters by email</a>{% endif %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="papers">
+        <div class="home-wrap home-stack-sm">
+          <div class="home-heading-row"><h2>Selected papers</h2><a class="home-link" href="{{ '/publications/' | relative_url }}">All publications →</a></div>
+          <div>
+            {%- for p in h.papers %}
+            <div class="home-paper"><span class="home-paper-venue">{{ p.venue }}</span><span class="home-paper-title">{{ p.title }}</span></div>
+            {%- endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section id="team" class="home-alt">
+        <div class="home-wrap home-split">
+          <div class="home-stack-xs">
+            <h2>Team</h2>
+            <p class="home-body">{{ h.team.text }}</p>
+            <a class="home-link" href="{{ '/team/' | relative_url }}">Meet the team →</a>
+          </div>
+          <div class="home-join">
+            <div class="home-eyebrow home-eyebrow-dark">Join us</div>
+            <h3>{{ h.team.join_heading }}</h3>
+            <p>{{ h.team.join_text }}</p>
+            <a href="{{ mailto }}">Ask about openings →</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="engage">
+        <div class="home-wrap home-stack-sm">
+          <h2>Work with us</h2>
+          <div class="home-grid-4">
+            {%- for e in h.engage %}
+            <div class="home-card home-card-lg"><h3>{{ e.title }}</h3><p class="home-card-text">{{ e.text }}</p><a class="home-link" href="{{ mailto }}">{{ e.link }}</a></div>
+            {%- endfor %}
+          </div>
+        </div>
+      </section>
+
+    </main>
+    {%- include footer.html %}
+    {% include scripts/jquery.html %}
+    {% include scripts/bootstrap.html %}
+    {% include scripts/masonry.html %}
+    {% include scripts/misc.html %}
+    {% include scripts/badges.html %}
+    {% include scripts/mathjax.html %}
+    {% include scripts/analytics.html %}
+    {% include scripts/progressBar.html %}
+  </body>
+</html>
