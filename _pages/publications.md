@@ -6,7 +6,7 @@ description: Peer-reviewed publications on agentic software engineering, AI for 
 eyebrow: Publications
 heading: Research that ships
 lead: "Peer-reviewed papers on agentic software engineering and the trustworthy AI for software engineering it builds on."
-years: [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013]
+years: [2030, 2029, 2028, 2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010]
 nav: true
 nav_order: 4
 ---
@@ -44,8 +44,7 @@ nav_order: 4
     <div class="pubs-count" id="pubs-count" aria-live="polite"></div>
   </div>
   <div class="pubs-row pubs-active" id="pubs-active" hidden></div>
-  <div class="pubs-row pubs-years" aria-label="Jump to year">
-    {%- for y in page.years %}<a href="#y{{ y }}">{{ y }}</a>{% endfor %}
+  <div class="pubs-row pubs-years" id="pubs-yearlinks" aria-label="Jump to year">
   </div>
 </div>
 
@@ -92,20 +91,29 @@ nav_order: 4
     return n;
   }
 
+  // ---- years: drop empty sections, build jump links from the bib ----
+  var yearLinks = document.getElementById('pubs-yearlinks');
+  document.querySelectorAll('#pubs-years .pubs-year').forEach(function (s) {
+    if (!s.querySelector('.pub')) { s.remove(); return; }
+    var a = el('a', '', s.dataset.year);
+    a.href = '#' + s.id;
+    yearLinks.appendChild(a);
+  });
+  cards = Array.prototype.slice.call(document.querySelectorAll('#pubs-years .pub'));
+  total = cards.length;
+
   // ---- counts ----
-  var byStage = {}, byVenue = {}, byKind = { conference: 0, journal: 0 }, minY = 9999, maxY = 0;
+  var byStage = {}, byVenue = {}, byKind = { conference: 0, journal: 0 }, cites = 0;
   cards.forEach(function (c) {
     byStage[c.dataset.stage] = (byStage[c.dataset.stage] || 0) + 1;
     byVenue[c.dataset.venue] = (byVenue[c.dataset.venue] || 0) + 1;
     byKind[c.dataset.kind] = (byKind[c.dataset.kind] || 0) + 1;
-    var y = parseInt(c.dataset.year, 10);
-    if (y < minY) minY = y;
-    if (y > maxY) maxY = y;
+    cites += parseInt(c.dataset.cites, 10) || 0;
   });
 
   // ---- summary: stat tiles ----
   var stats = document.getElementById('sum-stats');
-  [[total, 'peer-reviewed papers'], [byKind.conference, 'conference papers'], [byKind.journal, 'journal articles'], [minY + '–' + maxY, 'years of publications']].forEach(function (s) {
+  [[total, 'peer-reviewed papers'], [byKind.conference, 'conference papers'], [byKind.journal, 'journal articles'], [cites.toLocaleString('en-US'), 'citations (OpenAlex)']].forEach(function (s) {
     var t = el('div', 'pubs-stat');
     t.appendChild(el('div', 'pubs-stat-value', String(s[0])));
     t.appendChild(el('div', 'pubs-stat-label', s[1]));
