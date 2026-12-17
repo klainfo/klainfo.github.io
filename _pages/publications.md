@@ -65,13 +65,11 @@ nav_order: 4
 <script>
 (function () {
   var STAGES = [
-    ['coding', 'Coding Agents', 'Code generation and completion'],
+    ['coding', 'Coding Agents', 'Code generation, code chat'],
     ['review', 'Agentic Code Review', 'Reviewing code and changes'],
-    ['vuln', 'Agentic Vulnerability', 'Detecting and repairing vulnerabilities'],
+    ['vuln', 'Agentic Software Vulnerability & Quality', 'Vulnerabilities, defects and software quality'],
     ['testing', 'Agentic Software Testing', 'Test generation and fuzzing'],
-    ['chat', 'Agentic Code Chat', 'Conversational coding assistants'],
     ['aisec', 'AI Security', 'Guardrails, jailbreaks and data exposure'],
-    ['defect', 'Defect Prediction & Quality', 'Predicting where bugs are'],
     ['xai', 'Explainable AI for SE', 'Making models explain themselves'],
     ['responsible', 'Responsible AI & Governance', 'Ethics, fairness and MLOps'],
     ['other', 'Education & Other', 'Teaching, health, space and community']
