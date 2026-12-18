@@ -2,16 +2,24 @@
 current:
   - name: "Rui Yang"
     img: rui-yang.png
-    years: "2024 to present"
-    role: "Main supervisor"
+    title: "PhD researcher"
     focus: "Guardrails and runtime safety for LLM-powered software"
   - name: "Beiqi Zhang"
+    url: "https://beiqi-zhang.github.io/"
+    img: beiqi-zhang.jpg
   - name: "Alex Xun Sun"
+    url: "https://xsun.work/"
+    img: alex-xun-sun.jpg
   - name: "William De Michelle"
+    img: william-de-michelle.jpg
     focus: "AI-generated pull requests and documentation drift"
   - name: "Nishant Abhishek"
+    img: nishant-abhishek.jpg
+    title: "Master Student | Research Assistant"
     focus: "Agentic vulnerability hunting"
   - name: "Fanyu Wang"
+    url: "https://fanyuuwang.github.io/"
+    img: fanyu-wang.jpg
     focus: "Requirements and acceptance testing for AI software"
 
 alumni:
